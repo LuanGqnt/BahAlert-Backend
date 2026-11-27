@@ -1,4 +1,5 @@
 import http from "node:http";
+import { sendToWebsite } from "./bahalert-website.js";
 
 try {
   process.loadEnvFile(".env");
@@ -116,6 +117,7 @@ const server = http.createServer((req, res) => {
 
         console.log("[LEVEL UPDATE]", state);
         sendJson(res, 200, { ok: true, state });
+        sendToWebsite({ distanceCm: state.distanceCm, level: state.level }); // BahAlert website (map, chart, alert log)
       } catch {
         sendJson(res, 400, { error: "Invalid JSON body" });
       }
