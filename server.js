@@ -110,8 +110,22 @@ const server = http.createServer((req, res) => {
           previousLevel !== state.level &&
           (state.level === "MEDIUM" || state.level === "HIGH")
         ) {
+          const actionNote =
+            state.level === "HIGH" || state.level === "CRITICAL"
+              ? "Immediate preparedness and evacuation readiness advised."
+              : state.level === "MEDIUM"
+              ? "Alert level elevated. Continue close monitoring."
+              : "Water levels have stabilized.";
+
           await sendTelegram(
-            `FLOOD ALERT (${state.level} / code ${state.levelCode}): ${previousLevel} -> ${state.level} | Distance: ${state.distanceCm ?? "N/A"} cm`
+            [
+              `<b>🚨 BAHALERT FLOOD ADVISORY</b>`,
+              ``,
+              `<b>Status:</b> ${state.level} (Code ${state.levelCode})`,
+              `<b>Transition:</b> ${previousLevel} → ${state.level}`,
+              `<b>Sensor Distance:</b> ${state.distanceCm ?? "N/A"} cm`,
+              `<b>Advisory:</b> ${actionNote}`
+            ].join("\n")
           );
         }
 
