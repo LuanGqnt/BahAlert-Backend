@@ -119,12 +119,12 @@ const server = http.createServer((req, res) => {
 
           await sendTelegram(
             [
-              `<b>🚨 BAHALERT FLOOD ADVISORY</b>`,
+              `🚨 BAHALERT FLOOD ADVISORY`,
               ``,
-              `<b>Status:</b> ${state.level} (Code ${state.levelCode})`,
-              `<b>Transition:</b> ${previousLevel} → ${state.level}`,
-              `<b>Sensor Distance:</b> ${state.distanceCm ?? "N/A"} cm`,
-              `<b>Advisory:</b> ${actionNote}`
+              `Status: ${state.level} (Code ${state.levelCode})`,
+              `Transition: ${previousLevel} → ${state.level}`,
+              `Sensor Distance: ${state.distanceCm ?? "N/A"} cm`,
+              `Advisory: ${actionNote}`
             ].join("\n")
           );
         }
